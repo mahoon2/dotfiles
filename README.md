@@ -12,6 +12,7 @@ My dotfiles, managed by [chezmoi](https://www.chezmoi.io). Source files live in
 | zsh helpers | `.zsh/path.sh`, `.zsh/completions/refresh.sh`, `.zsh/integrations/refresh.sh` |
 | CLI tools   | `.pixi/manifests/pixi-global.toml` and the install scripts below |
 | tmux        | `.tmux.conf`                                         |
+| Rex         | `.config/rex/init.lua` (key bindings; read by the Rex server on each host) |
 | neovim      | `.config/nvim/` (LazyVim setup; `lazy-lock.json` is per-host, see `.chezmoiignore`) |
 | matplotlib  | `.config/matplotlib/matplotlibrc`                    |
 | conda       | `.condarc`                                           |
@@ -50,6 +51,9 @@ Other scripts:
 - `run_once_after_remove-moved-claude-rules.sh` runs once per host: it removes the pre-move
   `~/.claude/rules/{analysis,manuscript}.md` copies (only if unmodified) and
   stale `~/.codex/rules/*.md` symlinks. Delete it once every host has run it.
+- `run_onchange_after_60-reload-rex-config.sh.tmpl` reruns when
+  `.config/rex/init.lua` changes: it runs `rex config reload` on the host's
+  own Rex server, and does nothing where Rex is not installed or not running.
 
 ## What this repo intentionally does NOT manage
 
