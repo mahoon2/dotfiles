@@ -11,6 +11,10 @@ export CUDA_DEVICE_ORDER=PCI_BUS_ID
 # Tool-specific environment
 export GOPATH="$HOME/go"
 export CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=yes
+# p10k-tmux sets pane titles from Claude Code hooks, so Claude's own title is
+# turned off inside tmux. Elsewhere it stays on: the same variable also stops
+# the program status reports (OSC 7501) that Rex shows on its tabs.
+[[ -n "$TMUX" ]] && export CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1
 # Codex desktop's SSH bootstrap spawns a leaked app-server per connection
 # (its cleanup pkill pattern never matches what it spawns); skip the boot.
 # export CODEX_SSH_SKIP_APP_SERVER_BOOT=true
